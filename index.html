@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff7f2">
+    <title>Unsaid | Some things are hard to say</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">♡ Unsaid</div>
+        <p>Some feelings need time to find their words.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Login screen -->
+        <section class="card" id="login">
+
+            <div class="heart">♡</div>
+
+            <h1>A little space, just for the two of you.</h1>
+
+            <p class="intro">
+                Some things are easier to write.
+                Let's make this space yours.
+            </p>
+
+           <form id="loginForm">
+
+    <label for="username">Who is logging in?</label>
+
+    <select id="username" required>
+        <option value="">Choose your account</option>
+        <option value="user1">AARAV</option>
+        <option value="user2">ADITI</option>
+    </select>
+
+    <label for="loginPin">Your private PIN</label>
+
+    <input
+        type="password"
+        id="loginPin"
+        inputmode="numeric"
+        maxlength="8"
+        minlength="8"
+        placeholder="Enter your 8-digit PIN"
+        required
+    >
+
+    <button type="submit" class="primary-btn">
+        Open Unsaid ♡
+    </button>
+
+</form>
+
+            <p class="privacy" id="loginStatus">
+    Your little private space awaits.
+</p>
+
+        </section>
+
+        <!-- Message composer -->
+        <section class="card hidden" id="composer">
+
+            <div class="heart">♡</div>
+
+            <h1>A little space for your feelings.</h1>
+
+            <p class="intro">
+                You don't have to say everything out loud.
+                Write it here, take your time.
+            </p>
+
+            <form id="messageForm">
+
+                <label for="message">
+                    What would you like to say?
+                </label>
+
+                <textarea
+                    id="message"
+                    maxlength="3000"
+                    placeholder="Start wherever your heart feels comfortable..."
+                    required
+                ></textarea>
+
+                <label for="delay">
+                    When should your message arrive?
+                </label>
+
+                <select id="delay">
+                    <option value="1">In 1 hour</option>
+                    <option value="2">In 2 hours</option>
+                    <option value="24">Tomorrow</option>
+                    <option value="48">In 2 days</option>
+                </select>
+
+                <button type="submit" class="primary-btn">
+                    Preview my message ♡
+                </button>
+
+            </form>
+
+            <p class="privacy">
+                Your words deserve care and privacy.
+            </p>
+
+        </section>
+
+        <!-- Message preview -->
+        <section class="card hidden" id="preview">
+
+            <div class="heart">♡</div>
+
+            <h1>Your words, your time.</h1>
+
+            <p class="intro">
+                Here's a preview of your message.
+            </p>
+
+            <div class="message-box">
+                <p id="previewMessage"></p>
+            </div>
+
+            <div class="delivery-info">
+                <span>Intended delivery</span>
+                <strong id="previewTime"></strong>
+            </div>
+
+            <button class="primary-btn" id="editBtn">
+                Edit my message
+            </button>
+
+            <button class="cancel-btn" id="cancelBtn">
+                Cancel this message
+            </button>
+
+            <p class="privacy" id="status">
+                Nothing has been sent yet.
+            </p>
+
+        </section>
+
+    </main>
+
+<!-- Received Messages -->
+<section class="card hidden" id="received">
+    <div class="heart">♡</div>
+
+    <h2>Messages for you</h2>
+
+    <p class="intro">
+        Words that have arrived, just for you.
+    </p>
+
+    <div id="receivedList">
+        <p>No messages have arrived yet.</p>
+    </div>
+</section>
+
+    <footer>
+        Made for the words that are hard to say. ♡
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
