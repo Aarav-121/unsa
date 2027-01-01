@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little New Year Surprise 🤍</title>
+<title>For My Jaan 🤍</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
@@ -33,7 +33,7 @@ body {
   justify-content: center;
   flex-direction: column;
   text-align: center;
-  animation: appear 0.8s ease;
+  animation: appear .8s ease;
 }
 
 .page.active {
@@ -41,14 +41,8 @@ body {
 }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 h1, h2 {
@@ -86,18 +80,41 @@ button {
   border: 1px solid #e6b7cf;
   color: #fff;
   background: linear-gradient(135deg, #a65d83, #75436f);
-  padding: 13px 28px;
+  padding: 13px 25px;
   border-radius: 30px;
-  margin-top: 28px;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
   box-shadow: 0 6px 25px #0004;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 button:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 28px #d88bb655;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.navigation button {
+  margin-top: 0;
+}
+
+.back-button {
+  background: transparent;
+  border: 1px solid #c986aa;
+  color: #f5d5e4;
+  box-shadow: none;
+}
+
+.back-button:hover {
+  background: #ffffff12;
 }
 
 .envelope {
@@ -107,25 +124,7 @@ button:hover {
 }
 
 @keyframes float {
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-.gallery {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin: 25px 0;
-}
-
-.gallery img {
-  width: min(42vw, 180px);
-  height: 190px;
-  object-fit: cover;
-  border-radius: 16px;
-  border: 1px solid #d8a8c3;
+  50% { transform: translateY(-12px); }
 }
 
 .timeline {
@@ -167,7 +166,7 @@ button:hover {
   padding: 18px;
   margin: 9px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .reason:hover {
@@ -181,7 +180,14 @@ button:hover {
 
 .reason.revealed p {
   display: block;
-  animation: appear 0.5s ease;
+  animation: appear .5s ease;
+}
+
+.tap-note {
+  font-size: 13px;
+  color: #d6a9c6;
+  font-style: italic;
+  margin: 0 auto 18px;
 }
 
 .letter {
@@ -210,13 +216,11 @@ button:hover {
 #typingCursor {
   color: #a65d83;
   font-weight: bold;
-  animation: blink 0.7s infinite;
+  animation: blink .7s infinite;
 }
 
 @keyframes blink {
-  50% {
-    opacity: 0;
-  }
+  50% { opacity: 0; }
 }
 
 .promise {
@@ -238,7 +242,7 @@ button:hover {
   bottom: -30px;
   pointer-events: none;
   animation: rise 9s linear infinite;
-  opacity: 0.6;
+  opacity: .6;
   z-index: 0;
 }
 
@@ -260,253 +264,418 @@ button:hover {
 <body>
 
 <!-- PAGE 1: ENVELOPE -->
+
 <section class="page active" id="page0">
   <div class="content">
     <div class="envelope">💌</div>
-    <p class="small">A little surprise awaits</p>
-    <h1>For Someone Special</h1>
+
+    <div class="small">A little something for you</div>
+
+    <h1>For My Jaan 🤍</h1>
+
     <p>
-      There is something I wanted you to see
-      before the new year begins...
+      A new year has begun, but before we move forward,
+      there's something from the last year I want you to know.
     </p>
-    <button onclick="nextPage()">
-      Open your surprise ✨
-    </button>
+
+    <div class="navigation">
+      <button onclick="nextPage()">Open your surprise ✨</button>
+    </div>
   </div>
 </section>
+
 
 <!-- PAGE 2: WELCOME -->
+
 <section class="page" id="page1">
   <div class="content">
-    <p class="small">A new year, a new beginning</p>
+
+    <div class="small">A fresh beginning</div>
+
     <h1>Happy New Year 🤍</h1>
+
     <p>
-      A little surprise made just for you.
-      I hope this brings a smile to your face
-      as we welcome another year.
+      2027 is finally here! And honestly, when I look back
+      at 2026, there's one thing that stands out above everything else.
     </p>
-    <button onclick="nextPage()">Continue →</button>
+
+    <br>
+
+    <h2>Meeting you.</h2>
+
+    <p>
+      I never knew one meeting could become such a special
+      part of my year.
+    </p>
+
+    <div class="navigation">
+      <button class="back-button" onclick="previousPage()">← Previous</button>
+      <button onclick="nextPage()">Let's look back →</button>
+    </div>
+
   </div>
 </section>
 
 
-   
+<!-- PAGE 3: OUR BEGINNING -->
 
-    <button onclick="nextPage()">Next →</button>
-  </div>
-</section>
-
-<!-- PAGE 4: 2026 TIMELINE -->
-<section class="page" id="page3">
+<section class="page" id="page2">
   <div class="content">
-    <p class="small">Looking back</p>
-    <h2>A little look at 2026</h2>
+
+    <div class="small">A date I'll remember</div>
+
+    <h2>6 February 2026 🌷</h2>
+
+    <p>The day our paths crossed.</p>
 
     <div class="timeline">
 
       <div class="event">
-        <strong>The beginning</strong>
+        <strong>6 February 2026 ✨</strong>
         <p>
-          A year full of new moments and possibilities.
+          The day I met you, Aditi. A day that became
+          the beginning of something really special to me.
         </p>
       </div>
 
       <div class="event">
-        <strong>The little things</strong>
+        <strong>Getting to know you 🤍</strong>
         <p>
-          Conversations, smiles and memories
-          that made ordinary days special.
+          Your smile, your personality and all the little
+          things that make you who you are.
         </p>
       </div>
 
       <div class="event">
-        <strong>The lessons</strong>
+        <strong>The best part of 2026 🌙</strong>
         <p>
-          Every experience gave us something
-          to learn and remember.
+          Out of everything that happened in 2026,
+          meeting you was the best thing that happened to me.
         </p>
       </div>
 
       <div class="event">
-        <strong>The end of the year</strong>
+        <strong>And now, 2027 ✨</strong>
         <p>
-          And now, a fresh chapter is waiting for us.
+          A new chapter, with lots of good wishes for you
+          and everything waiting ahead.
         </p>
       </div>
 
     </div>
 
-    <button onclick="nextPage()">Keep going →</button>
+    <div class="navigation">
+      <button class="back-button" onclick="previousPage()">← Previous</button>
+      <button onclick="nextPage()">One more thing →</button>
+    </div>
+
   </div>
 </section>
 
-<!-- PAGE 5: THREE REASONS -->
-<section class="page" id="page4">
+
+<!-- PAGE 4: APPRECIATION -->
+
+<section class="page" id="page3">
   <div class="content">
-    <p class="small">A few little things</p>
-    <h2>Three things I appreciate</h2>
+
+    <div class="small">Things I adore about you</div>
+
+    <h2>A few little things</h2>
+
+    <p>There are many, but here are three.</p>
+
+    <p class="tap-note">
+      ✨ Tap on each number to reveal a little message ✨
+    </p>
 
     <div class="reason" onclick="this.classList.toggle('revealed')">
       <strong>01 · Your smile ✨</strong>
       <p>
-        It has a way of making an ordinary day feel brighter.
+        Your smile is genuinely one of my favourite things.
+        I hope you always have a reason to smile,
+        even on the days that don't go as planned.
       </p>
     </div>
 
     <div class="reason" onclick="this.classList.toggle('revealed')">
-      <strong>02 · Your kindness 🌷</strong>
+      <strong>02 · Your personality 🌷</strong>
       <p>
-        The little things you do can mean more
-        than you realise.
+        I love the way you are. Your personality makes you
+        special, and I wouldn't want you to change who you are.
       </p>
     </div>
 
     <div class="reason" onclick="this.classList.toggle('revealed')">
       <strong>03 · Your presence 🤍</strong>
       <p>
-        Some people make moments memorable
-        simply by being there.
+        I'm genuinely lucky to have you in my life.
+        Meeting you is something I'll always be grateful for.
       </p>
     </div>
 
-    <button onclick="nextPage()">One more thing →</button>
+    <div class="navigation">
+      <button class="back-button" onclick="previousPage()">← Previous</button>
+      <button onclick="nextPage()">Something I want you to know →</button>
+    </div>
+
   </div>
 </section>
 
-<!-- PAGE 6: TYPING LETTER -->
-<section class="page" id="page5">
+
+<!-- PAGE 5: PERSONAL LETTER -->
+
+<section class="page" id="page4">
   <div class="content">
-    <p class="small">A little message</p>
-    <h2>Something from the heart</h2>
+
+    <div class="small">From my heart</div>
+
+    <h2>A message for you</h2>
 
     <div class="letter">
       <span id="typedLetter"></span><span id="typingCursor">|</span>
     </div>
 
-    <button onclick="nextPage()">Continue →</button>
-  </div>
-</section>
-
-<!-- PAGE 7: PROMISE -->
-<section class="page" id="page6">
-  <div class="content">
-    <p class="small">A wish for 2027</p>
-    <h2>A little promise</h2>
-
-    <div class="promise">
-      I'll keep cheering for you,
-      celebrating your little victories,
-      and wishing the very best for you.
+    <div class="navigation">
+      <button class="back-button" onclick="previousPage()">← Previous</button>
+      <button onclick="nextPage()">Continue 🤍 →</button>
     </div>
 
-    <p style="margin-top:25px">
-      May 2027 be filled with sweet moments,
-      endless smiles and countless reasons to be happy.
-    </p>
-
-    <button onclick="nextPage()">The final surprise →</button>
   </div>
 </section>
 
-<!-- PAGE 8: FINAL -->
-<section class="page" id="page7">
-  <div class="content">
-    <div style="font-size:55px">🎆🤍🎆</div>
 
-    <p class="small">A brand new chapter begins</p>
-    <h1>Happy New Year 2027!</h1>
+<!-- PAGE 6: WISHES AND PROMISE -->
+
+<section class="page" id="page5">
+  <div class="content">
+
+    <div class="small">Everything I wish for you</div>
+
+    <h2>Your 2027 ✨</h2>
+
+    <p class="promise">
+      I hope you achieve the marks you've been working for,
+      reach every goal you set and make yourself proud.
+    </p>
+
+    <br>
 
     <p>
-      May you keep growing, glowing and finding
-      happiness in every new beginning.
+      I wish you the best of health, lots of happiness,
+      genuine love, care, peace and beautiful experiences.
     </p>
 
-    <h2 style="margin-top:25px">Stay wonderful ✨</h2>
+    <br>
 
-    <p class="footer">
-      Made with care · Just for you
+    <p>
+      And there's something I want us both to promise each other:
+      always be honest, no matter what.
     </p>
 
-    <button onclick="restart()">Read it again ↻</button>
+    <br>
+
+    <p>
+      I want you to feel comfortable sharing your problems
+      with me, even when things are difficult.
+      And I promise I'll do the same with you.
+      I'll be honest about what's on my mind and share
+      what I'm going through too.
+    </p>
+
+    <br>
+
+    <p>
+      I want us to understand each other, communicate freely
+      and always feel that we can talk without hesitation.
+    </p>
+
+    <div class="navigation">
+      <button class="back-button" onclick="previousPage()">← Previous</button>
+      <button onclick="nextPage()">One last message →</button>
+    </div>
+
   </div>
 </section>
+
+
+<!-- PAGE 7: FINAL -->
+
+<section class="page" id="page6">
+  <div class="content">
+
+    <div style="font-size:55px;margin-bottom:15px;">
+      🎆🤍🎆
+    </div>
+
+    <div class="small">A new chapter begins</div>
+
+    <h1>Happy New Year<br>My Jaan!</h1>
+
+    <p>
+      Aditi, I really love you, and I'm so lucky to have you
+      in my life. Thank you for being one of the most
+      beautiful parts of my 2026.
+    </p>
+
+    <br>
+
+    <h2>Make 2027 yours! ✨</h2>
+
+    <p>
+      Keep smiling, keep achieving, keep being yourself.
+      I hope everything goes wonderfully for you.
+    </p>
+
+    <br>
+
+    <h2>With love, Aarav 🤍</h2>
+
+    <div class="footer">
+      A little website, with a lot of meaning.
+    </div>
+
+    <div class="navigation">
+      <button class="back-button" onclick="previousPage()">← Previous</button>
+      <button onclick="restart()">Read it again ↻</button>
+    </div>
+
+  </div>
+</section>
+
 
 <script>
 
-// PAGE NAVIGATION
 let currentPage = 0;
+
 const pages = document.querySelectorAll('.page');
 
+
 function showPage(index) {
+
+  if (index < 0 || index >= pages.length) return;
+
   pages.forEach(page => page.classList.remove('active'));
 
   pages[index].classList.add('active');
+
   currentPage = index;
 
   window.scrollTo(0, 0);
 
-  if (index === 5) {
+  if (index === 4) {
     startTyping();
   }
+
 }
 
+
 function nextPage() {
+
   if (currentPage < pages.length - 1) {
     showPage(currentPage + 1);
   }
+
 }
+
+
+function previousPage() {
+
+  if (currentPage > 0) {
+    showPage(currentPage - 1);
+  }
+
+}
+
 
 function restart() {
   showPage(0);
 }
 
-// TYPEWRITER LETTER
-const letterText = `Dear Alex,
 
-As this year comes to an end, I just wanted to say that I hope you know how special you are.
+// PERSONAL LETTER WITH TYPING ANIMATION
 
-Thank you for the conversations, the laughs and all those little moments that made this year memorable.
+const letterText = `Dear Jaan,
 
-I hope the coming year brings you happiness, new opportunities, peaceful days and countless reasons to smile.
+I don't even know where to begin, but I really wanted to write this for you.
 
-Keep being yourself, keep chasing your dreams and never stop finding joy in the little things.
+When I think about 2026, the best thing that happened to me was meeting you on 6 February 2026.
 
-Wishing you the sweetest year ahead. 🤍
+Out of all the things that happened that year, getting to know you is something I'm genuinely grateful for.
+
+I love your smile, your personality and all the little things that make you who you are.
+
+I really love you, and I hope you know how lucky I feel to have you in my life.
+
+There's just one thing I want us both to promise each other.
+
+Please always be honest with me. Whatever is going on in your mind, whether it's something good or something difficult, I want you to feel comfortable sharing it with me.
+
+And I promise I'll do the same. I'll be honest with you, share what's on my mind, and never make you feel like you're the only one who has to open up.
+
+I don't want either of us to hide our feelings or problems from each other. I want us to build a bond where we can talk freely, understand each other and be there for one another.
+
+Because I believe honesty, trust and communication make something special even more beautiful. 🤍
+
+As we step into 2027, I wish you the very best.
+
+I hope you achieve amazing marks, reach your goals, stay healthy and experience so much happiness.
+
+I wish you love, care, peace, success and everything your heart hopes for.
+
+May things work out beautifully for you, and may you always have reasons to smile.
+
+Thank you for being such a special part of my life.
+
+Happy New Year, Jaan. 🤍
 
 With love,
-Your Name`;
+Aarav`;
+
 
 let typingStarted = false;
-let typingTimer;
+
 
 function startTyping() {
+
   if (typingStarted) return;
 
   typingStarted = true;
 
   const output = document.getElementById('typedLetter');
+
   const cursor = document.getElementById('typingCursor');
 
   let index = 0;
 
   function typeCharacter() {
+
     if (index < letterText.length) {
+
       output.textContent += letterText.charAt(index);
+
       index++;
 
-      typingTimer = setTimeout(typeCharacter, 38);
+      setTimeout(typeCharacter, 38);
+
     } else {
+
       cursor.style.display = 'none';
+
     }
+
   }
 
   typeCharacter();
+
 }
 
-// FLOATING DECORATIONS
+
+// FLOATING HEARTS AND STARS
+
 const symbols = ['♡', '✦', '🤍', '✨'];
 
 function createFloating() {
+
   const item = document.createElement('div');
 
   item.className = 'floating';
@@ -525,6 +694,7 @@ function createFloating() {
   document.body.appendChild(item);
 
   setTimeout(() => item.remove(), 13000);
+
 }
 
 setInterval(createFloating, 900);
