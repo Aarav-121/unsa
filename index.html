@@ -2,172 +2,552 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#fff7f2">
-    <title>Unsaid | Some things are hard to say</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little New Year Surprise 🤍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #49304d, transparent 55%),
+    linear-gradient(145deg, #100e20, #211329, #11101e);
+  color: #fff4f5;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 45px 22px 35px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: appear 0.8s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(35px, 8vw, 55px);
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+h2 {
+  font-size: clamp(28px, 6vw, 39px);
+  margin-bottom: 18px;
+}
+
+p {
+  color: #ead9e6;
+  line-height: 1.8;
+  font-size: 16px;
+  max-width: 520px;
+}
+
+.small {
+  color: #d6a9c6;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+button {
+  border: 1px solid #e6b7cf;
+  color: #fff;
+  background: linear-gradient(135deg, #a65d83, #75436f);
+  padding: 13px 28px;
+  border-radius: 30px;
+  margin-top: 28px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 25px #0004;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px #d88bb655;
+}
+
+.envelope {
+  font-size: 90px;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.gallery {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.gallery img {
+  width: min(42vw, 180px);
+  height: 190px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid #d8a8c3;
+}
+
+.timeline {
+  max-width: 500px;
+  width: 100%;
+  text-align: left;
+  border-left: 2px solid #c986aa;
+  padding-left: 22px;
+  margin: 20px auto;
+}
+
+.event {
+  margin: 0 0 25px;
+  position: relative;
+}
+
+.event::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: #edb7d1;
+  border-radius: 50%;
+  position: absolute;
+  left: -29px;
+  top: 5px;
+}
+
+.event strong {
+  color: #f4c3da;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.reason {
+  width: min(440px, 90vw);
+  background: #ffffff10;
+  border: 1px solid #e8bfd433;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 9px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.reason:hover {
+  background: #ffffff1b;
+}
+
+.reason p {
+  display: none;
+  margin: 12px auto 0;
+}
+
+.reason.revealed p {
+  display: block;
+  animation: appear 0.5s ease;
+}
+
+.letter {
+  max-width: 550px;
+  width: 100%;
+  background: #fff8f2;
+  color: #533b4a;
+  border-radius: 18px;
+  padding: 28px 24px;
+  line-height: 1.9;
+  box-shadow: 0 12px 35px #0005;
+  text-align: left;
+  min-height: 300px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+#typedLetter {
+  color: #533b4a;
+  font-family: 'Playfair Display', serif;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  font-size: 16px;
+}
+
+#typingCursor {
+  color: #a65d83;
+  font-weight: bold;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.promise {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  line-height: 1.7;
+  color: #f5d5e4;
+  max-width: 550px;
+}
+
+.footer {
+  color: #b98ca8;
+  font-size: 12px;
+  margin-top: 30px;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: rise 9s linear infinite;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+</style>
 </head>
 
 <body>
 
-    <header class="header">
-        <div class="logo">♡ Unsaid</div>
-        <p>Some feelings need time to find their words.</p>
-    </header>
-
-    <main class="container">
-
-        <!-- Login screen -->
-        <section class="card" id="login">
-
-            <div class="heart">♡</div>
-
-            <h1>A little space, just for the two of you.</h1>
-
-            <p class="intro">
-                Some things are easier to write.
-                Let's make this space yours.
-            </p>
-
-           <form id="loginForm">
-
-    <label for="username">Who is logging in?</label>
-
-    <select id="username" required>
-        <option value="">Choose your account</option>
-        <option value="user1">AARAV</option>
-        <option value="user2">ADITI</option>
-    </select>
-
-    <label for="loginPin">Your private PIN</label>
-
-    <input
-        type="password"
-        id="loginPin"
-        inputmode="numeric"
-        maxlength="8"
-        minlength="8"
-        placeholder="Enter your 8-digit PIN"
-        required
-    >
-
-    <button type="submit" class="primary-btn">
-        Open Unsaid ♡
-    </button>
-
-</form>
-
-            <p class="privacy" id="loginStatus">
-    Your little private space awaits.
-</p>
-
-        </section>
-
-        <!-- Message composer -->
-        <section class="card hidden" id="composer">
-
-            <div class="heart">♡</div>
-
-            <h1>A little space for your feelings.</h1>
-
-            <p class="intro">
-                You don't have to say everything out loud.
-                Write it here, take your time.
-            </p>
-
-            <form id="messageForm">
-
-                <label for="message">
-                    What would you like to say?
-                </label>
-
-                <textarea
-                    id="message"
-                    maxlength="3000"
-                    placeholder="Start wherever your heart feels comfortable..."
-                    required
-                ></textarea>
-
-                <label for="delay">
-                    When should your message arrive?
-                </label>
-
-                <select id="delay">
-                    <option value="1">In 1 hour</option>
-                    <option value="2">In 2 hours</option>
-                    <option value="24">Tomorrow</option>
-                    <option value="48">In 2 days</option>
-                </select>
-
-                <button type="submit" class="primary-btn">
-                    Preview my message ♡
-                </button>
-
-            </form>
-
-            <p class="privacy">
-                Your words deserve care and privacy.
-            </p>
-
-        </section>
-
-        <!-- Message preview -->
-        <section class="card hidden" id="preview">
-
-            <div class="heart">♡</div>
-
-            <h1>Your words, your time.</h1>
-
-            <p class="intro">
-                Here's a preview of your message.
-            </p>
-
-            <div class="message-box">
-                <p id="previewMessage"></p>
-            </div>
-
-            <div class="delivery-info">
-                <span>Intended delivery</span>
-                <strong id="previewTime"></strong>
-            </div>
-
-            <button class="primary-btn" id="editBtn">
-                Edit my message
-            </button>
-
-            <button class="cancel-btn" id="cancelBtn">
-                Cancel this message
-            </button>
-
-            <p class="privacy" id="status">
-                Nothing has been sent yet.
-            </p>
-
-        </section>
-
-    </main>
-
-<!-- Received Messages -->
-<section class="card hidden" id="received">
-    <div class="heart">♡</div>
-
-    <h2>Messages for you</h2>
-
-    <p class="intro">
-        Words that have arrived, just for you.
+<!-- PAGE 1: ENVELOPE -->
+<section class="page active" id="page0">
+  <div class="content">
+    <div class="envelope">💌</div>
+    <p class="small">A little surprise awaits</p>
+    <h1>For Someone Special</h1>
+    <p>
+      There is something I wanted you to see
+      before the new year begins...
     </p>
-
-    <div id="receivedList">
-        <p>No messages have arrived yet.</p>
-    </div>
+    <button onclick="nextPage()">
+      Open your surprise ✨
+    </button>
+  </div>
 </section>
 
-    <footer>
-        Made for the words that are hard to say. ♡
-    </footer>
+<!-- PAGE 2: WELCOME -->
+<section class="page" id="page1">
+  <div class="content">
+    <p class="small">A new year, a new beginning</p>
+    <h1>Happy New Year 🤍</h1>
+    <p>
+      A little surprise made just for you.
+      I hope this brings a smile to your face
+      as we welcome another year.
+    </p>
+    <button onclick="nextPage()">Continue →</button>
+  </div>
+</section>
 
-    <script src="script.js"></script>
+<!-- PAGE 3: PHOTO MEMORIES -->
+<section class="page" id="page2">
+  <div class="content">
+    <p class="small">Little moments</p>
+    <h2>Memories worth keeping</h2>
+    <p>
+      Some moments deserve a special place
+      in our memories.
+    </p>
+
+    <div class="gallery">
+      <img src="photo1.jpg" alt="Memory photo 1">
+      <img src="photo2.jpg" alt="Memory photo 2">
+      <img src="photo3.jpg" alt="Memory photo 3">
+    </div>
+
+    <p class="small">
+      Replace photo1.jpg, photo2.jpg and photo3.jpg
+      with your own pictures.
+    </p>
+
+    <button onclick="nextPage()">Next →</button>
+  </div>
+</section>
+
+<!-- PAGE 4: 2026 TIMELINE -->
+<section class="page" id="page3">
+  <div class="content">
+    <p class="small">Looking back</p>
+    <h2>A little look at 2026</h2>
+
+    <div class="timeline">
+
+      <div class="event">
+        <strong>The beginning</strong>
+        <p>
+          A year full of new moments and possibilities.
+        </p>
+      </div>
+
+      <div class="event">
+        <strong>The little things</strong>
+        <p>
+          Conversations, smiles and memories
+          that made ordinary days special.
+        </p>
+      </div>
+
+      <div class="event">
+        <strong>The lessons</strong>
+        <p>
+          Every experience gave us something
+          to learn and remember.
+        </p>
+      </div>
+
+      <div class="event">
+        <strong>The end of the year</strong>
+        <p>
+          And now, a fresh chapter is waiting for us.
+        </p>
+      </div>
+
+    </div>
+
+    <button onclick="nextPage()">Keep going →</button>
+  </div>
+</section>
+
+<!-- PAGE 5: THREE REASONS -->
+<section class="page" id="page4">
+  <div class="content">
+    <p class="small">A few little things</p>
+    <h2>Three things I appreciate</h2>
+
+    <div class="reason" onclick="this.classList.toggle('revealed')">
+      <strong>01 · Your smile ✨</strong>
+      <p>
+        It has a way of making an ordinary day feel brighter.
+      </p>
+    </div>
+
+    <div class="reason" onclick="this.classList.toggle('revealed')">
+      <strong>02 · Your kindness 🌷</strong>
+      <p>
+        The little things you do can mean more
+        than you realise.
+      </p>
+    </div>
+
+    <div class="reason" onclick="this.classList.toggle('revealed')">
+      <strong>03 · Your presence 🤍</strong>
+      <p>
+        Some people make moments memorable
+        simply by being there.
+      </p>
+    </div>
+
+    <button onclick="nextPage()">One more thing →</button>
+  </div>
+</section>
+
+<!-- PAGE 6: TYPING LETTER -->
+<section class="page" id="page5">
+  <div class="content">
+    <p class="small">A little message</p>
+    <h2>Something from the heart</h2>
+
+    <div class="letter">
+      <span id="typedLetter"></span><span id="typingCursor">|</span>
+    </div>
+
+    <button onclick="nextPage()">Continue →</button>
+  </div>
+</section>
+
+<!-- PAGE 7: PROMISE -->
+<section class="page" id="page6">
+  <div class="content">
+    <p class="small">A wish for 2027</p>
+    <h2>A little promise</h2>
+
+    <div class="promise">
+      I'll keep cheering for you,
+      celebrating your little victories,
+      and wishing the very best for you.
+    </div>
+
+    <p style="margin-top:25px">
+      May 2027 be filled with sweet moments,
+      endless smiles and countless reasons to be happy.
+    </p>
+
+    <button onclick="nextPage()">The final surprise →</button>
+  </div>
+</section>
+
+<!-- PAGE 8: FINAL -->
+<section class="page" id="page7">
+  <div class="content">
+    <div style="font-size:55px">🎆🤍🎆</div>
+
+    <p class="small">A brand new chapter begins</p>
+    <h1>Happy New Year 2027!</h1>
+
+    <p>
+      May you keep growing, glowing and finding
+      happiness in every new beginning.
+    </p>
+
+    <h2 style="margin-top:25px">Stay wonderful ✨</h2>
+
+    <p class="footer">
+      Made with care · Just for you
+    </p>
+
+    <button onclick="restart()">Read it again ↻</button>
+  </div>
+</section>
+
+<script>
+
+// PAGE NAVIGATION
+let currentPage = 0;
+const pages = document.querySelectorAll('.page');
+
+function showPage(index) {
+  pages.forEach(page => page.classList.remove('active'));
+
+  pages[index].classList.add('active');
+  currentPage = index;
+
+  window.scrollTo(0, 0);
+
+  if (index === 5) {
+    startTyping();
+  }
+}
+
+function nextPage() {
+  if (currentPage < pages.length - 1) {
+    showPage(currentPage + 1);
+  }
+}
+
+function restart() {
+  showPage(0);
+}
+
+// TYPEWRITER LETTER
+const letterText = `Dear Alex,
+
+As this year comes to an end, I just wanted to say that I hope you know how special you are.
+
+Thank you for the conversations, the laughs and all those little moments that made this year memorable.
+
+I hope the coming year brings you happiness, new opportunities, peaceful days and countless reasons to smile.
+
+Keep being yourself, keep chasing your dreams and never stop finding joy in the little things.
+
+Wishing you the sweetest year ahead. 🤍
+
+With love,
+Your Name`;
+
+let typingStarted = false;
+let typingTimer;
+
+function startTyping() {
+  if (typingStarted) return;
+
+  typingStarted = true;
+
+  const output = document.getElementById('typedLetter');
+  const cursor = document.getElementById('typingCursor');
+
+  let index = 0;
+
+  function typeCharacter() {
+    if (index < letterText.length) {
+      output.textContent += letterText.charAt(index);
+      index++;
+
+      typingTimer = setTimeout(typeCharacter, 38);
+    } else {
+      cursor.style.display = 'none';
+    }
+  }
+
+  typeCharacter();
+}
+
+// FLOATING DECORATIONS
+const symbols = ['♡', '✦', '🤍', '✨'];
+
+function createFloating() {
+  const item = document.createElement('div');
+
+  item.className = 'floating';
+
+  item.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  item.style.left = Math.random() * 100 + 'vw';
+
+  item.style.fontSize =
+    (14 + Math.random() * 18) + 'px';
+
+  item.style.animationDuration =
+    (7 + Math.random() * 6) + 's';
+
+  document.body.appendChild(item);
+
+  setTimeout(() => item.remove(), 13000);
+}
+
+setInterval(createFloating, 900);
+
+</script>
 
 </body>
 </html>
